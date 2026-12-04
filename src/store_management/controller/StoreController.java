@@ -347,7 +347,7 @@ public class StoreController extends JFrame {
         int stock = productRepository.selectStock(product.getProductId());
         int cartQuantity = salePan.getCartQuantity(product.getProductId());
         if (cartQuantity + quantity > stock) {
-            showMessage("재고가 부족합니다. (현재 재고: " + stock + ", 담은 수량: " + cartQuantity + ")");
+            showMessage("재고가 부족합니다. (현재 재고: " + stock + ", 이미 담은 수량: " + cartQuantity + ", 입력한 수량: " + quantity + ")");
             return;
         }
         salePan.addItem(product, quantity);
